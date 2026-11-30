@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e26">
+<title>Mose naina milaike · for Jess</title>
+<meta name="description" content="With one look. Turn the sound on.">
+<meta property="og:title" content="Mose naina milaike · for Jess">
+<meta property="og:description" content="With one look. Turn the sound on.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vaibhavbrkn.github.io/naina-milaike/">
+<meta property="og:image" content="https://vaibhavbrkn.github.io/naina-milaike/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@500;600;700;800&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="preload" href="img/cover.webp?v=1" as="image" type="image/webp">
+<style>
+  :root{
+    --serif:"EB Garamond", "Iowan Old Style", Georgia, serif;
+    --disp:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --dev:"Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+    --script:"Pinyon Script", "Snell Roundhand", cursive;
+    --sans:"Figtree", system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
+    --top:env(safe-area-inset-top, 0px); --bot:env(safe-area-inset-bottom, 0px);
+    --night:#100e26; --cream:#f6ead2; --soft:rgba(246,234,210,.66); --gold:#e3b66a; --rose:#f39ab4; --mari:#f5a33b; --cue:#ffd60a;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; background:var(--night); overflow:hidden; overscroll-behavior:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{ font-family:var(--serif); color:var(--cream); -webkit-font-smoothing:antialiased; touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; touch-action:manipulation; }
+  [hidden]{ display:none !important; }
+
+  #stage{ position:relative; width:100%; height:100vh; height:100dvh; margin:0 auto; overflow:hidden; isolation:isolate; touch-action:none;
+    background:radial-gradient(120% 70% at 50% 0%, #1d1940, var(--night) 60%), var(--night); }
+  @media (min-width:600px){
+    body{ display:grid; place-items:center; background:#0b0a1c url(img/cover.webp?v=1) center/cover; }
+    body::before{ content:""; position:fixed; inset:0; background:rgba(8,7,20,.72); }
+    #stage{ width:430px; height:min(932px, 100dvh - 32px); border-radius:34px; box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 0 10px #1f1a3a; }
+  }
+  #bg{ position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(120% 70% at 50% 0%, #1d1940, var(--night) 60%), var(--night); }
+  #fx{ position:absolute; inset:0; z-index:3; width:100%; height:100%; pointer-events:none; }
+
+  /* ---------- top: a thread that takes the dye as she reads, and the song ---------- */
+  #top{ position:absolute; z-index:6; left:0; right:0; top:0; height:calc(58px + var(--top)); padding:var(--top) 10px 0 18px; display:flex; align-items:center; gap:12px;
+    background:linear-gradient(rgba(16,14,38,.92) 40%, rgba(16,14,38,0)); opacity:0; transition:opacity .8s, background .8s; pointer-events:none; }
+  #top.on{ opacity:1; }
+  #top.on #bSong{ pointer-events:auto; }
+  #top.clear{ background:none; }
+  #thread{ position:relative; flex:1; height:30px; transition:opacity 1.2s; }
+  #top.clear #thread{ opacity:0; }
+  #thread .t0, #thread .t1{ position:absolute; left:0; top:50%; height:0; }
+  #thread .t0{ right:0; border-top:1.5px dashed rgba(246,234,210,.32); }
+  #thread .t1{ width:0; height:3px; margin-top:-1px; border-radius:3px; background:linear-gradient(90deg, var(--mari), var(--rose)); box-shadow:0 0 10px rgba(243,154,180,.55); transition:width .6s ease; }
+  #thread .drop{ position:absolute; top:50%; left:0; width:9px; height:12px; margin:-2px 0 0 -4.5px; border-radius:50% 50% 50% 50% / 62% 62% 38% 38%; background:var(--rose);
+    box-shadow:0 0 8px rgba(243,154,180,.8); transition:left .6s ease; animation:drip 2.4s ease-in-out infinite; }
+  @keyframes drip{ 50%{ transform:translateY(2px) scaleY(1.12); } }
+  #bSong{ position:relative; width:42px; height:42px; flex:none; border-radius:50%; background:rgba(246,234,210,.1); box-shadow:inset 0 0 0 1.5px rgba(227,182,106,.55);
+    display:grid; place-items:center; color:var(--gold); }
+  #bSong .eq{ display:none; gap:3px; align-items:flex-end; height:16px; }
+  #bSong .eq i{ width:3px; height:100%; border-radius:2px; background:var(--gold); transform-origin:bottom; animation:eq .9s ease-in-out infinite; }
+  #bSong .eq i:nth-child(2){ animation-delay:-.3s; } #bSong .eq i:nth-child(3){ animation-delay:-.6s; }
+  @keyframes eq{ 0%,100%{ transform:scaleY(.25); } 50%{ transform:scaleY(1); } }
+  #bSong svg{ width:20px; height:20px; fill:var(--gold); }
+  #bSong.on .eq{ display:flex; }
+  #bSong.on svg{ display:none; }
+
+  /* ---------- the pages ---------- */
+  #book{ position:absolute; inset:0; z-index:2; overflow-x:hidden; overflow-y:auto; touch-action:pan-y; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  #book::-webkit-scrollbar{ display:none; }
+  .page{ display:none; min-height:100%; padding-bottom:calc(10px + var(--bot)); }
+  .page.on{ display:block; animation:pageIn .9s ease both; }
+  .page.out{ animation:pageOut .38s ease both; }
+  @keyframes pageIn{ from{ opacity:0; } }
+  @keyframes pageOut{ to{ opacity:0; } }
+
+  .art{ position:relative; height:min(60vh, 138vw); margin-bottom:-15vh; overflow:hidden;
+    -webkit-mask-image:linear-gradient(#000 50%, transparent 97%); mask-image:linear-gradient(#000 50%, transparent 97%); }
+  .art img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 42%; opacity:0; transition:opacity 1.3s ease; transform-origin:50% 40%; }
+  .art img.ok{ opacity:1; animation:drift 26s ease-out both; }
+  @keyframes drift{ from{ transform:scale(1.09); } }
+  .p-open .art img{ object-position:50% 30%; }
+
+  .txt{ position:relative; padding:0 26px; }
+  .txt > *{ opacity:0; transform:translateY(14px); transition:opacity 1s ease, transform 1s ease; }
+  .txt > .in{ opacity:1; transform:none; }
+  .no{ font:800 11px/1 var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--gold); text-shadow:0 1px 8px rgba(0,0,0,.6); }
+  .dev{ margin-top:14px; font:400 18px/1.55 var(--dev); color:rgba(227,182,106,.92); text-shadow:0 1px 8px rgba(0,0,0,.6); }
+  .line{ margin:6px 0 22px; font:italic 600 32px/1.16 var(--disp); color:var(--cream); text-wrap:balance; text-shadow:0 2px 14px rgba(0,0,0,.6); }
+  .lbl{ display:flex; align-items:center; gap:12px; margin:0 0 8px; font:800 10.5px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--soft); }
+  .lbl::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(227,182,106,.5), transparent); }
+  .lbl.you{ color:var(--rose); }
+  .lbl.you::after{ background:linear-gradient(90deg, rgba(243,154,180,.55), transparent); }
+  .mean{ margin:0 0 26px; font:400 19px/1.6 var(--serif); color:rgba(246,234,210,.84); text-wrap:pretty; }
+  .you{ margin:0 0 .5em; font:italic 500 25px/1.36 var(--disp); color:#ffe6bd; text-wrap:pretty; }
+  .txt p.body{ margin:0 0 1em; font:400 20px/1.6 var(--serif); color:rgba(246,234,210,.88); text-wrap:pretty; }
+  .txt p.big{ margin:18px 0 .8em; font:italic 600 29px/1.24 var(--disp); color:var(--cream); text-wrap:balance; }
+  .p-open .you{ margin-top:.4em; font-size:34px; color:#ffd9a6; }
+
+  .turn{ padding:26px 26px 96px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .tease{ margin-bottom:16px; font:italic 400 17.5px var(--serif); color:var(--soft); opacity:0; transition:opacity 1s; }
+  .tease.in{ opacity:1; }
+  .pbtn{ position:relative; min-width:190px; padding:15px 28px; border-radius:99px; background:linear-gradient(#f4d08e, #dba24e); color:#2b1a07; font:800 16px var(--sans); letter-spacing:.02em;
+    box-shadow:0 8px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(255,236,190,.5) inset; transition:transform .15s; }
+  .pbtn:active{ transform:scale(.97); }
+  .pbtn.ghost{ background:rgba(246,234,210,.08); color:var(--cream); box-shadow:inset 0 0 0 1.5px rgba(227,182,106,.6); }
+  .pbtn.wait{ pointer-events:none; }
+
+  /* ---------- small moments ---------- */
+  .w{ margin:20px 0 6px; }
+  .card{ position:relative; border-radius:22px; padding:16px 14px 18px; background:linear-gradient(rgba(36,30,72,.72), rgba(24,20,52,.72));
+    box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(227,182,106,.28); text-align:center; }
+  .card .pbtn{ min-width:0; margin-top:12px; padding:13px 22px; font-size:15px; }
+
+  .eyes svg{ display:block; width:100%; max-width:300px; height:auto; margin:4px auto 0; overflow:visible; }
+  .eyes .dname{ min-height:52px; margin-top:6px; transition:opacity .3s; }
+  .eyes .dname b{ display:block; font:italic 600 27px/1.1 var(--disp); color:#ffe6bd; }
+  .eyes .dname small{ display:block; margin-top:4px; font:600 13px var(--sans); letter-spacing:.06em; color:var(--soft); }
+  .eyes .dname.fade{ opacity:0; }
+  .eyes .count{ display:flex; justify-content:center; gap:6px; margin-top:8px; }
+  .eyes .count i{ width:7px; height:7px; border-radius:50%; background:rgba(246,234,210,.2); transition:background .3s, transform .3s; }
+  .eyes .count i.on{ background:var(--gold); transform:scale(1.2); }
+
+  .bangles{ display:block; width:100%; padding:6px 0 0; }
+  .bangles svg{ display:block; width:100%; max-width:300px; height:auto; margin:0 auto; overflow:visible; }
+  .bangles .bg{ transform-box:fill-box; transform-origin:50% 0%; }
+  .bangles.ring .bg{ animation:jingle .7s cubic-bezier(.3,1.6,.5,1) both; animation-delay:calc(var(--i) * 32ms); }
+  @keyframes jingle{ 0%{ transform:none; } 30%{ transform:rotate(calc(var(--d) * 9deg)) translateY(-3px); } 60%{ transform:rotate(calc(var(--d) * -5deg)); } 100%{ transform:none; } }
+  .bangles .hint{ display:block; margin-top:6px; font:600 13px var(--sans); color:var(--soft); }
+
+  .dye svg{ display:block; width:100%; max-width:300px; height:auto; margin:0 auto; overflow:visible; }
+  .dye .cloth{ transition:transform 1.1s cubic-bezier(.6,0,.3,1); }
+  .dye.dip .cloth{ transform:translateY(64px); }
+  .dye .stays{ margin-top:6px; font:italic 600 26px var(--disp); color:var(--rose); opacity:0; transition:opacity 1s; }
+  .dye.done .stays{ opacity:1; }
+  .dye.done .pbtn{ display:none; }
+
+  /* ---------- the last page ---------- */
+  .p-last.on{ position:relative; display:flex; height:100%; min-height:0; padding:0; }
+  .frame{ position:absolute; inset:0; pointer-events:none; border-style:solid; border-width:min(18vw, 80px);
+    border-image:url(img/last.webp?v=1) 204 / min(18vw, 80px) round;
+    background:radial-gradient(70% 45% at 50% 44%, #1f1c45, #0d0c22 75%) padding-box; }
+  .lastIn{ position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 calc(min(18vw, 80px) + 10px); }
+  .jess{ font:400 min(27vw, 118px)/1.2 var(--script); padding:0 .08em 0 .34em; color:#f0c977;
+    background:linear-gradient(100deg, #a9772c 10%, #f3d48f 38%, #fff4d2 48%, #e8bd6c 58%, #9c6a24 90%) 0 0/220% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 4px 22px rgba(240,201,119,.35)); opacity:0; }
+  .p-last.on .jess{ animation:write 3.2s cubic-bezier(.4,.1,.3,1) .5s both, shimmer 6s ease-in-out 3.6s infinite; }
+  @keyframes write{ from{ opacity:1; clip-path:inset(-20% 100% -20% -20%); } to{ opacity:1; clip-path:inset(-20% -20% -20% -20%); } }
+  @keyframes shimmer{ 0%,100%{ background-position:0 0; } 50%{ background-position:100% 0; } }
+  .credit{ margin-top:22px; font:500 13px/1.6 var(--sans); color:rgba(246,234,210,.6); opacity:0; animation:fadeIn 1.6s ease 3.6s both; text-wrap:balance; }
+  .credit b{ font-weight:700; color:rgba(246,234,210,.82); }
+  .again{ margin-top:22px; opacity:0; }
+  .p-last.on .again{ animation:fadeIn 1.6s ease 4.4s both; }
+  @keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+
+  /* ---------- the cover ---------- */
+  #start{ position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; text-align:center;
+    padding:0 28px calc(96px + var(--bot)); background:url(img/cover.webp?v=1) 50% 0/cover no-repeat, var(--night); transition:opacity 1.1s ease, transform 1.2s ease; }
+  #start::before{ content:""; position:absolute; inset:0; background:linear-gradient(rgba(16,14,38,0) 42%, rgba(16,14,38,.55) 62%, rgba(16,14,38,.9)); pointer-events:none; }
+  #start > *{ position:relative; }
+  #start.gone{ opacity:0; transform:scale(1.04); pointer-events:none; }
+  #start .sk{ font:italic 500 22px var(--disp); color:var(--gold); }
+  #start h1{ margin:6px 0 14px; font:italic 600 54px/1.02 var(--disp); color:var(--cream); text-shadow:0 4px 24px rgba(0,0,0,.6); }
+  #start .rule{ width:110px; height:2px; margin:0 auto 14px; background:var(--gold); opacity:.75; }
+  #start .ss{ font:800 12px var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--soft); }
+  #start .pbtn{ margin-top:18px; }
+  #start .snd{ margin-top:22px; padding:5px 12px; border-radius:99px; font:600 13.5px var(--sans); color:rgba(246,234,210,.8); background:rgba(16,14,38,.55); }
+
+  /* ---------- the song: YouTube's own player, kept under the solid background so not a pixel of it shows.
+     It comes forward only if she taps "Show the ad" during a YouTube ad. ---------- */
+  #tv{ position:absolute; z-index:-1; left:0; top:0; width:200px; height:200px; opacity:0; pointer-events:none; overflow:hidden; background:#000; }
+  #tv.show{ z-index:50; left:50%; top:50%; transform:translate(-50%,-50%); width:300px; height:200px; opacity:1; pointer-events:auto; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,.65); }
+  #tv iframe, #tv #yt{ display:block; width:100%; height:100%; border:0; outline:0; }
+  #adNote{ position:absolute; z-index:8; left:14px; right:14px; top:calc(62px + var(--top)); display:none; align-items:center; gap:10px; padding:10px 10px 10px 16px; border-radius:18px;
+    background:rgba(28,23,58,.96); box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(227,182,106,.35); font:600 13.5px/1.35 var(--sans); color:var(--cream); }
+  #adNote.on{ display:flex; }
+  #adNote span{ flex:1; }
+  #adNote button{ flex:none; padding:9px 14px; border-radius:99px; background:var(--cream); color:#1b1530; font:800 13.5px var(--sans); }
+  #ytOut{ position:absolute; z-index:7; left:50%; top:calc(64px + var(--top)); transform:translateX(-50%); display:none; white-space:nowrap;
+    padding:10px 16px; border-radius:99px; background:var(--cream); color:#1b1530; font:800 14px var(--sans); text-decoration:none; box-shadow:0 8px 20px rgba(0,0,0,.4); }
+  #ytOut.on{ display:block; }
+
+  /* ---------- nudges, coach, toast ---------- */
+  #more{ position:absolute; z-index:7; left:50%; bottom:calc(18px + var(--bot)); transform:translate(-50%, 12px); display:flex; flex-direction:column; align-items:center; pointer-events:none;
+    opacity:0; transition:opacity .4s, transform .5s; }
+  #more.on{ opacity:1; transform:translate(-50%, 0); }
+  #more span{ padding:9px 16px; border-radius:99px; background:var(--cue); color:#1d1600; font:800 14.5px var(--sans); white-space:nowrap; box-shadow:0 6px 18px rgba(0,0,0,.35), 0 0 0 2px rgba(255,255,255,.8); }
+  #more i{ font-style:normal; font-size:26px; line-height:30px; animation:chD .9s ease-in-out infinite; filter:drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+  #coach{ position:absolute; z-index:95; left:0; top:0; display:flex; flex-direction:column; align-items:center; pointer-events:none;
+    opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s linear .25s; }
+  #coach.on{ opacity:1; visibility:visible; transition:opacity .25s; }
+  #coach.above{ flex-direction:column-reverse; }
+  #coachHand{ height:38px; font-size:32px; line-height:38px; filter:drop-shadow(0 3px 5px rgba(0,0,0,.4)); animation:chU .9s ease-in-out infinite; }
+  #coach.above #coachHand{ animation-name:chD; }
+  #coachLbl{ padding:9px 16px; border-radius:99px; background:var(--cue); color:#1d1600; font:800 15px/1.25 var(--sans); white-space:nowrap;
+    box-shadow:0 6px 18px rgba(0,0,0,.3), 0 0 0 2px rgba(255,255,255,.85); }
+  @keyframes chU{ 50%{ transform:translateY(-7px); } }
+  @keyframes chD{ 50%{ transform:translateY(7px); } }
+  #toast{ position:absolute; z-index:99; left:50%; top:calc(66px + var(--top)); width:max-content; max-width:88%; padding:11px 17px; border-radius:17px;
+    background:rgba(28,23,58,.96); color:var(--cream); font:700 14.5px/1.4 var(--sans); text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(227,182,106,.35);
+    opacity:0; transform:translate(-50%,-14px); pointer-events:none; transition:opacity .3s, transform .4s cubic-bezier(.2,.9,.3,1.25); }
+  #toast.on{ opacity:1; transform:translate(-50%,0); }
+
+  /* ---------- in-app browser ---------- */
+  #escape{ position:absolute; inset:0; z-index:200; display:grid; place-items:center; padding:calc(30px + var(--top)) 28px calc(30px + var(--bot)); background:var(--night); text-align:center; }
+  .ebox{ display:flex; flex-direction:column; align-items:center; max-width:330px; }
+  .ebox .logo{ font-size:54px; }
+  .e1{ margin-top:12px; font:800 12.5px var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+  .e2{ margin-top:10px; font:600 21px/1.4 var(--sans); text-wrap:balance; }
+  .ebtn{ margin-top:24px; padding:15px 30px; border-radius:99px; background:var(--cream); color:#1b1530; font:800 16px var(--sans); text-decoration:none; white-space:nowrap; }
+  .e3{ margin-top:18px; font:500 13.5px/1.5 var(--sans); color:var(--soft); text-wrap:balance; }
+  .e3 b{ color:var(--cream); }
+  #eStay{ margin-top:18px; padding:10px 14px; font:700 13.5px var(--sans); color:var(--soft); text-decoration:underline; text-underline-offset:4px; }
+
+  @media (max-height:700px){
+    .line{ font-size:29px; } .you{ font-size:23px; } .mean, .txt p.body{ font-size:18px; } .txt p.big{ font-size:26px; } .p-open .you{ font-size:30px; }
+    #start h1{ font-size:48px; } #start .snd{ margin-top:16px; }
+    .art{ margin-bottom:-13vh; }
+  }
+  @media (prefers-reduced-motion:reduce){ .art img.ok{ animation:none; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="book">
+
+    <!-- 0. before the song -->
+    <section class="page p-open" data-img="cover" data-fx="petals" data-turn="The first line ›">
+      <div class="txt">
+        <p class="no">Chhap Tilak · Amir Khusrau</p>
+        <p class="big">Seven hundred years ago in Delhi, a poet named Amir Khusrau wrote a song about the person who changed him with a single look.</p>
+        <p class="body">Abida Parveen and Rahat Fateh Ali Khan sang it for Coke Studio in 2014. It’s playing for you now.</p>
+        <p class="body">I’ve gone through it line by line, and I think Khusrau was just early.</p>
+        <p class="you">It’s about you.</p>
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section class="page" data-img="v1-marks" data-next="Next: the eyes.">
+      <div class="txt">
+        <p class="no">One · The marks</p>
+        <p class="dev">छाप तिलक सब छीनी रे, मोसे नैना मिलाइके</p>
+        <p class="line">Chhap tilak sab chheeni re, mose naina milaike</p>
+        <p class="lbl">It means</p>
+        <p class="mean">Chhap and tilak were the marks people wore to show who they were. “You took all of them. You only had to meet my eyes.”</p>
+        <p class="lbl you">About you</p>
+        <p class="you">You never try to change anyone, Jess. You just look at them, and they quietly forget who they were before.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="page" data-img="v2-eyes" data-next="Next: the furnace.">
+      <div class="txt">
+        <p class="no">Two · The eyes</p>
+        <p class="dev">नैना मिलाइके</p>
+        <p class="line">Naina milaike</p>
+        <p class="lbl">It means</p>
+        <p class="mean">The whole song turns on these two words: “once our eyes met”.</p>
+        <p class="lbl you">About you</p>
+        <p class="you">In Bharatanatyam the eyes tell the story before the hands do. You trained for years to say everything with a look. Khusrau would have cast you as the lead.</p>
+        <div class="w" data-w="eyes"></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="page" data-img="v3-furnace" data-fx="sparks" data-next="Next: the bangles.">
+      <div class="txt">
+        <p class="no">Three · The furnace</p>
+        <p class="dev">प्रेम भटी का मधवा पिलाइके, मतवारी कर लीन्ही रे</p>
+        <p class="line">Prem bhatee ka madhva pilaike, matwari kar leeni re</p>
+        <p class="lbl">It means</p>
+        <p class="mean">The bhatti is the furnace where wine is made. “You poured me wine straight from love’s furnace and left me reeling.”</p>
+        <p class="lbl you">About you</p>
+        <p class="you">That’s what an ordinary day turns into around you. Nothing special happens, and somehow I walk away a little drunk on it.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="page" data-img="v4-bangles" data-next="Next: the dyer.">
+      <div class="txt">
+        <p class="no">Four · The bangles</p>
+        <p class="dev">गोरी गोरी बइयाँ, हरी हरी चूड़ियाँ, बइयाँ पकड़ हर लीन्ही रे</p>
+        <p class="line">Gori gori baiyan, hari hari churiyan, baiyan pakad har leeni re</p>
+        <p class="lbl">It means</p>
+        <p class="mean">Arms full of green bangles. “You caught hold of my wrist, and that was it. You’d won me.”</p>
+        <p class="lbl you">About you</p>
+        <p class="you">With respect, you’re a black belt. You could win with a wrist lock. You won with a glance instead.</p>
+        <div class="w" data-w="bangles"></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="page" data-img="v5-dyer" data-fx="petals" data-next="Next: the game.">
+      <div class="txt">
+        <p class="no">Five · The dyer</p>
+        <p class="dev">बल बल जाऊँ मैं तोरे रंग रजवा, अपनी सी रंग दीन्ही रे</p>
+        <p class="line">Bal bal jaun main tore rang rajwa, apni si rang deeni re</p>
+        <p class="lbl">It means</p>
+        <p class="mean">The rangrez is the man who dyes cloth. “I’d give myself to you over and over, my dyer. You’ve dyed me in your own colour.”</p>
+        <p class="lbl you">About you</p>
+        <p class="you">Dye doesn’t sit on top of the cloth. It goes into the thread and stays. That’s how you work on people. Nobody leaves your company in the colour they came in.</p>
+        <div class="w" data-w="dye"></div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="page" data-img="v6-game" data-next="Next: the signature.">
+      <div class="txt">
+        <p class="no">Six · The game</p>
+        <p class="dev">खुसरो बाज़ी प्रेम की, मैं खेली पी के संग। जीत गई तो पिया मोरे, हारी तो पी के संग।</p>
+        <p class="line">Khusrau baazi prem ki, main kheli pi ke sang. Jeet gayi to piya more, haari to pi ke sang</p>
+        <p class="lbl">It means</p>
+        <p class="mean">“Love is a game, and I played it with my beloved. If I win, you’re mine. If I lose, I’m still yours.”</p>
+        <p class="lbl you">About you</p>
+        <p class="you">Run the numbers on that one, CA. There’s no losing column. I’m not asking you to play. I’ve just stopped keeping score.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="page" data-img="v7-desk" data-turn="One last page ›">
+      <div class="txt">
+        <p class="no">Seven · The signature</p>
+        <p class="dev">खुसरो निज़ाम के बल बल जइए</p>
+        <p class="line">Khusrau Nizam ke bal bal jaiye</p>
+        <p class="lbl">It means</p>
+        <p class="mean">Old poets put their own name in the last verse. Khusrau signs his and gives the song to his teacher, Nizamuddin Auliya: “Khusrau gives himself to Nizam, again and again.”</p>
+        <p class="lbl you">About you</p>
+        <p class="you">He wrote it for his teacher. People have sung it for the one they love, for God, for their mothers. A song this old belongs to whoever it describes.</p>
+        <p class="you">If I’d written it, the last line wouldn’t have Khusrau or Nizam in it. Just your name.</p>
+      </div>
+    </section>
+
+    <!-- 8. her name -->
+    <section class="page p-last" data-fx="motes">
+      <div class="frame"></div>
+      <div class="lastIn">
+        <p class="jess" id="jess">Jess</p>
+        <p class="credit"><b>Chhap Tilak</b><br>words by Amir Khusrau, around 1300<br>sung by Abida Parveen and Rahat Fateh Ali Khan<br>Coke Studio, Season 7</p>
+        <button class="pbtn ghost again" id="bAgain" type="button">Read it again</button>
+      </div>
+    </section>
+
+  </div>
+
+  <canvas id="fx"></canvas>
+
+  <header id="top">
+    <div id="thread"><i class="t0"></i><i class="t1"></i><i class="drop"></i></div>
+    <button id="bSong" type="button" aria-label="Play or pause the song"><span class="eq"><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+  </header>
+
+  <div id="tv"><div id="yt"></div></div>
+  <div id="adNote" class="layer"><span>A YouTube ad plays first. The song starts right after it.</span><button id="bAd" type="button">Show the ad</button></div>
+  <a id="ytOut" href="https://www.youtube.com/watch?v=7SDrjwtfKMk" target="_blank" rel="noopener">Play the song on YouTube ↗</a>
+  <div id="more"><span>Keep reading</span><i>👇</i></div>
+
+  <div id="start">
+    <p class="sk">for Jess</p>
+    <h1>Mose naina<br>milaike</h1>
+    <div class="rule"></div>
+    <p class="ss">With one look</p>
+    <p class="snd">🔊 Turn the sound on</p>
+    <button class="pbtn" id="bOpen" type="button">Begin</button>
+  </div>
+
+  <div id="coach" aria-hidden="true"><span id="coachHand">👆</span><span id="coachLbl"></span></div>
+  <div id="toast"></div>
+
+  <div id="escape" hidden class="layer">
+    <div class="ebox">
+      <div class="logo">🪔</div>
+      <p class="e1">One moment</p>
+      <p class="e2">This one plays a song, so it’s best in <span id="eWhere">your browser</span>.</p>
+      <a class="ebtn" id="eOut" href="#">Open in browser ›</a>
+      <p class="e3" id="eIos">If nothing happens, tap <b>•••</b> at the top right, then <b>Open in external browser</b>.</p>
+      <button id="eStay" type="button">Continue here instead</button>
+    </div>
+  </div>
+</div>
+<script src="app.js?v=2"></script>
+</body>
+</html>
